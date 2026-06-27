@@ -1,21 +1,27 @@
-import subprocess
+import os
 
 # This is sloppy, I know. I wouldn't do this for a larger project, but for this project, I'm adding art as I create outcomes.
 from art import * 
 
 print("This is my implementation of the Treasure Island CYOA game found on Udemy's \"100 Days of Code(tm)\" course.")
 print("ASCII art couresty of ascii.co.uk/art\n\n")
-clear_screen_enabled = input("I have worked in the ability for each new \"scene\" to clear the screen and keep your terminal box clean.\n NOTE: This only works with Bash, Powershell, or a Linux terminal. Would you like to enable screen clearing? Y/N: ")
-if clear_screen_enabled.upper() == "Y":
-    clear_screen_enabled = True
-else:
-    clear_screen_enabled = False
+clear_screen_enabled = input("I have worked in the ability for each new \"scene\" to clear the screen and keep your terminal box clean.\nDo you want to enable this feature (Y/N)? ").strip().lower()
+clear_screen_enabled = True if clear_screen_enabled == "y" else False
+
 
 def clear_screen():
     if clear_screen_enabled:
-        subprocess.run(["clear"])
+        if "MINGW" in os.environ.get("MSYSTEM", ""):
+            os.system("clear")
+        elif os.name == "nt":
+            os.system("cls")
+        else:
+            os.system("clear")
 
-print(greeting)
+clear_screen()
+
+print(treasure)
+print("Welcome to Treasure Island! Your quest is to find the buried treasure!")
 while True:
     response1 = input("\n\nYou are on a white sand beach. The ocean's tide roars behind you. A dense, impassable wall of foliage stands before you. Which way do you go? Left/Right ").strip().lower()
 
@@ -41,5 +47,25 @@ while True:
     print(hourglass)
     response3 = input("\n\nYou decide to wait it out. It takes a few hours, but in time, the tide slips back and opens a pathway for you to continue. After rounding a long bend on the beach, you find a big rock outcropping jutting up from the sea and what appears to be a cave. You head inside and find yourself facing 3 doors, of three distinct colors. Which color door do you choose? Red/Yellow/Blue ").strip().lower()
 
-
     clear_screen()
+    
+    if response3 == "red":
+        print(fire)
+        print("You walk through the red door and proceed down the hall. It feels warmer the deeper you go. Suddenly, as you round a bend, the floor gives way and you plunge into a hole filled with fire! Game over.")
+        clear_screen()
+        break
+
+    elif response3 == "blue":
+        print(beast)
+        print("You walk through the red door and proceed down the hall. It's pitch black and you can't see very well, but it begins to smell like wet fur. Suddenly, as you round a bed, you hear a low growl. In the darkness, you can't see what it is, but you've wandered into a den of beasts! Game over.")
+        clear_screen()
+        break
+    
+    elif response3 == "yellow":
+        print(treasure)
+        print("You walk through the red door and proceed down the hall. It's well lit by torches that don't seem to ever burn out. Suddenly, as you round a bend, you find yourself in in a room with a treasure chest overflowing with gold! You win!")
+        break
+
+print("Thank you for playing Treasure Island!")
+    
+
