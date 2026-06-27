@@ -1,4 +1,4 @@
-import os
+import subprocess
 
 # This is sloppy, I know. I wouldn't do this for a larger project, but for this project, I'm adding art as I create outcomes.
 from art import * 
@@ -11,12 +11,7 @@ clear_screen_enabled = True if clear_screen_enabled == "y" else False
 
 def clear_screen():
     if clear_screen_enabled:
-        if "MINGW" in os.environ.get("MSYSTEM", ""):
-            os.system("clear")
-        elif os.name == "nt":
-            os.system("cls")
-        else:
-            os.system("clear")
+        subprocess.run("clear")
 
 clear_screen()
 
